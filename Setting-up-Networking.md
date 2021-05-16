@@ -19,7 +19,7 @@ Right-Click Edit
 
 -   10.0.5.0/24
 
-**Configuring Endpoints**
+## Configuring Endpoints
 
 **log01**
 
