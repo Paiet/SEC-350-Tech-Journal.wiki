@@ -2,8 +2,8 @@
 
 -   Set up and network all the boxes
 
-## Network Editor
-
+## Network Editor in VMware Workstation
+Right-Click Edit 
 -   Create 3 networks (LAN, DMZ, MGMT)
 -   Make sure you turn off local DHCP service
 
