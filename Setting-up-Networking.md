@@ -38,7 +38,7 @@ Right-Click Edit
 
 **fw-edge**
 
-* VyOS 1.3
+* VyOS 5.10
 * 20 GB hard drive
 * Add 3 network adapters
   * One is bridged
@@ -47,7 +47,7 @@ Right-Click Edit
 
 **fw-mgmt**
 
-* VyOS 1.3
+* VyOS 5.10
 * 20 GB hard drive
 * Add 2 network adapters
   * One is connected to LAN
