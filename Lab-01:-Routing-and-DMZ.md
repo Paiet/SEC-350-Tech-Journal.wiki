@@ -1,7 +1,7 @@
 Setting up RW01:
 ----------------
 
-1.  make sure rw01 is on the correct network (SEC350-WAN)
+1.  make sure rw01 is on the correct network (SEC350-01-WAN)
 2.  log into this machine using default credentials User:(champuser) Password:(Ch@mpl@1n!21)
 3.  make a new user *adduser (yourname)* and add a new (password)
 4.  in the top right, click the network button, edit network connections, wired connection 1
