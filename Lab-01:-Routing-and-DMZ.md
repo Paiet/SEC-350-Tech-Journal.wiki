@@ -70,11 +70,11 @@ Configuring WEB01
 2.  Set hostname:
 
 ```
-hostnamectl set-hostname web01-nicholas -- this can also be done within NMTUI
+hostnamectl set-hostname web01-nicholas (this can also be done within NMTUI)
 
 ```
 
-1.  Create sudo user
+1.  Create a sudo user
 
 ```
 useradd nicholas
@@ -118,8 +118,8 @@ Configure log01
 -----------------------------------------------------------------------------------------------------------------------------
 
 -   Ensure log01 network adapter is on DMZ network
--   Using NMTUI configure hostname
--   In NMTUI set IPv4 address to 172.16.50.5/29 and DNS address to 172.16.50.2
+-   Using NMTUI, configure the hostname
+-   In NMTUI, set IPv4 address to 172.16.50.5/29 and DNS address to 172.16.50.2
 
 Configure httpd on web01:
 ------------------------------------------------------------------------------------------------------------------------------------------------
@@ -130,15 +130,16 @@ systemctl start httpd
 
 ```
 
-On web01 ensure that var/www/html/index.html exists
+On web01, ensure that var/www/html/index.html exists.
 
 Configure firewall on web01
 -----------------------------------------------------------------------------------------------------------------------------------------------------
 
 ```
-firewall-cmd --state
-firewall-cmd --zone=public --add-port=443/tcp --permanent
-firewall-cmd --zone=public --add-port=80/tcp --permanent
+sudo firewall-cmd --state
+sudo firewall-cmd --zone=public --add-port=443/tcp --permanent
+sudo firewall-cmd --zone=public --add-port=80/tcp --permanent
+sudo firewall-cmd --reload
 
 ```
 
@@ -174,7 +175,7 @@ create the file /etc/rsyslog.d/sec350.conf on web01\
 within this file:
 
 ```
-user.notice @172.16.50.5
+user. notice @172.16.50.5
 
 ```
 
