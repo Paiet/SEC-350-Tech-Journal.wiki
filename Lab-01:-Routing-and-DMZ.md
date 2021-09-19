@@ -137,6 +137,7 @@ Configure firewall on web01
 
 ```
 sudo firewall-cmd --state
+sudo firewall-cmd --list-all
 sudo firewall-cmd --zone=public --add-port=443/tcp --permanent
 sudo firewall-cmd --zone=public --add-port=80/tcp --permanent
 sudo firewall-cmd --reload
