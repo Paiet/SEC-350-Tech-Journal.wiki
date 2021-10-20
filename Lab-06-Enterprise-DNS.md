@@ -21,9 +21,10 @@ Enterprise DNS
     -   Yes, it should forward... + add IP of fw01/edge01 LAN interface (172.16.150.2) -- hit next then finish
 -   Right-click sec350.local zone and select "New Host (A or AAA)" and add the following hosts:
     -   mgmt01-nicholas --> 172.16.200.11
-    -   edge01-nicholas --> 172.16.150.2
-    -   syslog01-nicholas --> 172.16.200.10
-    -   btv01-nicholas --> 172.16.150.50
+    -   fw01-nicholas --> 172.16.150.2
+    -   log01-nicholas --> 172.16.200.10
+    -   proxy01-nicholas --> 172.16.50.4
+    -   wks01-nicholas --> 172.16.150.51
     -   All other hosts
 -   Now right click on "Reverse Lookup Zones" and choose "New Zone"
     -   Primary zone
@@ -31,7 +32,7 @@ Enterprise DNS
     -   Under "Network ID": 172.16.200.
     -   All other settings after this are defaults, continue to Finish
 -   Select the dropdown for Reverse Lookup Zones --> and select the folder within it --> right-click within the folder and choose New Pointer (PTR)...
-    -   Add pointers for syslog01 and mgmt01 as they are both in the .200 zone. Example: (Host IP Address: 172.16.200.11) (Host name: mgmt01-nicholas.sec350.local) -- host name is the fully qualified domain name so it has to include ".sec350.local"
+    -   Add pointers for syslog01 and mgmt01 as they are both in the .200 zone. Example: (Host IP Address: 172.16.200.11) (Hostname: mgmt01-nicholas.sec350.local) -- hostname is the fully qualified domain name so it has to include ".sec350.local"
 
 *Repeat the creation of reverse zones and pointers to each host for all of the zones - DMZ and LAN*
 
