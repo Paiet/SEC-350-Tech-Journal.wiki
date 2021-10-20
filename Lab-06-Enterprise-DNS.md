@@ -6,13 +6,13 @@ Enterprise DNS
 
 1.  Launch Windows Server Manager
 
--   Under Dashboard select "Add roles and features"
+-   Under Dashboard, select "Add roles and features."
     -   Add DNS -- default features will be applied during the setup process
 
-1.  Once DNS is installed, it should show up below "All Servers" -- open this pane and right-click the MGMT01-NICHOLAS server and select "DNS Manager"
+1.  Once DNS is installed, it should show up below "All Servers" -- open this pane, right-click the MGMT01-NICHOLAS server, and select "DNS Manager."
 
 -   Right-click on mgmt01-nicholas within DNS Manager, and select the top option - "Configure a DNS Server"\
-    The following are the steps through the wizard. After each selection press "Next" to continue
+    The following are the steps through the wizard. After each selection, press "Next" to continue
     -   Create a forward lookup zone
     -   This server maintains the zone
     -   Zone name = sec350.local
@@ -26,7 +26,7 @@ Enterprise DNS
     -   proxy01-nicholas --> 172.16.50.4
     -   wks01-nicholas --> 172.16.150.51
     -   All other hosts
--   Now right click on "Reverse Lookup Zones" and choose "New Zone"
+-   Now right click on "Reverse Lookup Zones" and choose "New Zone."
     -   Primary zone
     -   IPv4 Reverse Lookup Zone
     -   Under "Network ID": 172.16.200.
@@ -36,14 +36,14 @@ Enterprise DNS
 
 *Repeat the creation of reverse zones and pointers to each host for all of the zones - DMZ and LAN*
 
-1.  Now, within network settings on mgmt01, change its DNS server to its own IP: 172.16.200.11, instead of the IP of fw01
+1.  Now, within network settings on mgmt01, change its DNS server to its IP: 172.16.200.11, instead of the IP of fw01
 
 * * * * *
 
-[](https://github.com/vtfox3/SEC-350-Network-Security-Controls/wiki/Lab-06----Enterprise-DNS#fw01)fw01:
+[](https://github.com/vtfox3/SEC-350-Network-Security-Controls/wiki/Lab-06----Enterprise-DNS#FW01)FW01:
 ===========================================================================================================
 
-1.  Make 2 new rules for LAN-to-DMZ
+1.  Make two new rules for LAN-to-DMZ
 
 ```
 configure
