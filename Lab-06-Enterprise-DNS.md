@@ -18,7 +18,7 @@ Enterprise DNS
     -   Zone name = sec350.local
     -   Create a new file with this file name
     -   Do not allow dynamic updates
-    -   Yes, it should forward... + add IP of fw01/edge01 LAN interface (172.16.150.2) -- hit next then finish
+    -   Yes, it should forward... + add IP of fw01-nicholas LAN interface (172.16.150.2) -- hit next then finish
 -   Right-click sec350.local zone and select "New Host (A or AAA)" and add the following hosts:
     -   mgmt01-nicholas --> 172.16.200.11
     -   fw01-nicholas --> 172.16.150.2
@@ -36,7 +36,7 @@ Enterprise DNS
 
 *Repeat the creation of reverse zones and pointers to each host for all of the zones - DMZ and LAN*
 
-1.  Now, within network settings on mgmt01, change its DNS server to its own IP: 172.16.200.11, instead of the IP of edge01
+1.  Now, within network settings on mgmt01, change its DNS server to its own IP: 172.16.200.11, instead of the IP of fw01
 
 * * * * *
 
@@ -79,7 +79,7 @@ set firewall name DMZ-to-LAN rule 40 protocol tcp_udp
 
 ```
 
-1.  Set the services for Edge01:
+1.  Set the services for fw01:
 
 ```
 set service dns forwarding domain sec350.local
