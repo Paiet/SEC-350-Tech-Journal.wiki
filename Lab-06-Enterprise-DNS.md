@@ -40,7 +40,7 @@ Enterprise DNS
 
 * * * * *
 
-[](https://github.com/vtfox3/SEC-350-Network-Security-Controls/wiki/Lab-06----Enterprise-DNS#edge01)Edge01:
+[](https://github.com/vtfox3/SEC-350-Network-Security-Controls/wiki/Lab-06----Enterprise-DNS#fw01)fw01:
 ===========================================================================================================
 
 1.  Make 2 new rules for LAN-to-DMZ
