@@ -7,7 +7,45 @@ DNS slides
 VPN slides
 [VPN Notes](https://docs.google.com/presentation/d/18hOk0hBF1Klslu2mBJ5olleOogXZvzqRFuoJ_jkSsU8/edit#slide=id.p4)
 
+***
+- Logging can be a form of accountability that shows who did what and when they did it
+compliance in
+  - Compliance
+  - Investigations
+  - Operations and Maintenance
 
+### Logging Requirements 
+- Analyze the sizing requirements.
+  - What is the anticipated volume of logs and how will that grow in the out years.
+  - What is the impact of this volume on the network
+  - Where will the logs be stored and how much space?
+  - Compression?
+  - Copies?
+  - Rotation/Destruction/Decay requirements
+- Staffing and Budget
+  - Who will analyze these logs, and what tools will they have at their disposal?
+  - Cost, Schedule and Functionality 
+    - A 24x7 SOC is expensive
+
+### Log Management Task
+- Are all sources producing logs? Are they making it from source to storage?
+- Is the rotation scheme working?
+- Time, is it synchronized?
+- Do all log sources have an analytic task associated with them?
+- Log reduction scheme
+- Log Normalization
+
+
+### Log Chalanges/approches 
+- Timestamps and Time Accuracy
+  - Use NTP and log in UTC format across the board.
+  - Validate time sync periodically
+  - Use an accurate clock
+- Format and Correlation
+  - Logs between data sources are inconsistent.  Is the source ip address in a particular field or is it called something like srcip, attacker ip, srcaddr or IP.
+  - Normalization is needed to allow a correlated analysis across multiple log sources.
+
+***
 squid is a high-performance proxy caching server for web clients, supporting FTP, gopher, and HTTP data objects. Unlike traditional caching software, squid handles all requests in a single, non-blocking, I/O-driven process.
 
 Install squid onto this machine using the following commands:
