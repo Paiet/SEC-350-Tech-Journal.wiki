@@ -1,9 +1,13 @@
 Logging Slides
 [Module 02 - Logging](https://docs.google.com/presentation/d/1RZMRmS3_IlVioRkjL_4tYLk7X4vxDrYkoEvMzOvAIqw/edit#slide=id.p14)
+[Vyos Logging](https://docs.vyos.io/en/latest/configuration/system/syslog.html)
+
 Seg slides
 [Segmentation](https://docs.google.com/presentation/d/1hqENHDRTEY8_gco3WucqbtA0aQdQYlDdTMQSgvRCxPM/edit#slide=id.p3)
+
 DNS slides
 [DNS](https://docs.google.com/presentation/d/1-MusfyNrPQT5wPy9FPW74o7xwy4_bU6zY2PTJlxxCYA/edit#slide=id.g61f9f946ce_0_5)
+
 VPN slides
 [VPN Notes](https://docs.google.com/presentation/d/18hOk0hBF1Klslu2mBJ5olleOogXZvzqRFuoJ_jkSsU8/edit#slide=id.p4)
 
