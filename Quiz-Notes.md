@@ -6,6 +6,10 @@ DNS slides
 [DNS](https://docs.google.com/presentation/d/1-MusfyNrPQT5wPy9FPW74o7xwy4_bU6zY2PTJlxxCYA/edit#slide=id.g61f9f946ce_0_5)
 VPN slides
 [VPN Notes](https://docs.google.com/presentation/d/18hOk0hBF1Klslu2mBJ5olleOogXZvzqRFuoJ_jkSsU8/edit#slide=id.p4)
+
+
+squid is a high-performance proxy caching server for web clients, supporting FTP, gopher, and HTTP data objects. Unlike traditional caching software, squid handles all requests in a single, non-blocking, I/O-driven process.
+
 ***
 
 ## VPN
