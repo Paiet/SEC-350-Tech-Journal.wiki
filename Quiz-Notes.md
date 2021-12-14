@@ -10,6 +10,27 @@ VPN slides
 
 squid is a high-performance proxy caching server for web clients, supporting FTP, gopher, and HTTP data objects. Unlike traditional caching software, squid handles all requests in a single, non-blocking, I/O-driven process.
 
+Install squid onto this machine using the following commands:
+
+```
+sudo yum install squid -y
+systemctl start squid.service
+systemctl enable squid
+firewall-cmd --add-service=squid --permanent
+firewall--cmd --reload
+```
+
+- Edit /etc/rsyslog.d/sec350.conf to contain:
+```
+user.notice @172.16.200.10
+authpriv.* @172.16.200.10
+local7.info @172.16.200.10
+```
+then systemctl restart rsyslog This will enable proxy01 to show up on log01's /var/log/remote-syslog directory
+
+Configure browser for squid
+- In System Settings, go to Network and Internet, then to Proxy, and set the proxy address to 172.16.50.4 and the port to 3128
+
 ***
 
 ## VPN
