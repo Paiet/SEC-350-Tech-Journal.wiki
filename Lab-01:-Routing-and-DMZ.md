@@ -156,9 +156,11 @@ Configure rsyslog on log01
 ---------------------------------------------------------------------------------------------------------------------------------------------------
 
 ```
-firewall-cmd --zone=public --add-port=514/tcp --permanent
-firewall-cmd --zone=public --add-port=514/udp --permanent
-
+sudo firewall-cmd --state
+sudo firewall-cmd --list all
+sudo firewall-cmd --zone=public --add-port=514/tcp --permanent
+sudo firewall-cmd --zone=public --add-port=514/udp --permanent
+sudo firewall-cmd --reload
 ```
 
 -   traverse to /etc/rsyslog.conf file and uncomment the lines below "# provides udp syslog reception" and "# provides tcp syslog reception"
