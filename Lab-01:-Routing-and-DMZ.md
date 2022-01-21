@@ -192,4 +192,4 @@ Test from web01 to log01:
 -   LOG01 `sudo tail /var/log/messages`
 
 Open rw01 terminal and ssh into web01 (ssh nicholas@172.16.50.3)\
-Then ssh into log01 (ssh nicholas@172.16.50.5). SSH didn't work for me due to possible incorrect IPs or firewall rules somewhere
+Then ssh into log01 (ssh nicholas@172.16.50.5). SSH didn't work for me due to possible incorrect IPs or firewall rules somewhere.
