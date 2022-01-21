@@ -128,10 +128,10 @@ Configure firewall on web01
 
 ```
 sudo firewall-cmd --state
-sudo firewall-cmd --list-all
 sudo firewall-cmd --zone=public --add-port=443/tcp --permanent
 sudo firewall-cmd --zone=public --add-port=80/tcp --permanent
 sudo firewall-cmd --reload
+sudo firewall-cmd --list-all
 ```
 
 httpd on web01 from rw01
@@ -147,10 +147,10 @@ Configure rsyslog on log01
 
 ```
 sudo firewall-cmd --state
-sudo firewall-cmd --list all
 sudo firewall-cmd --zone=public --add-port=514/tcp --permanent
 sudo firewall-cmd --zone=public --add-port=514/udp --permanent
 sudo firewall-cmd --reload
+sudo firewall-cmd --list-all
 ```
 
 -   traverse to /etc/rsyslog.conf file and uncomment the lines below "# provides udp syslog reception" and "# provides tcp syslog reception"
