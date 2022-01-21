@@ -25,7 +25,6 @@ set system host-name fw1-yourname
 commit
 save
 exit
-
 ```
 
 1.  Setting eth0 address: (Do this for eth1 and eth2, no need to delete interface dhcp for all of them as dhcp is only attached to eth0)
@@ -36,7 +35,6 @@ delete interfaces ethernet eth0 address dhcp
 set interfaces ethernet eth0 address [address]/[netmask]
 commit
 save
-
 ```
 
 1.  Set a description of that interface (do this for all interfaces)
@@ -47,7 +45,6 @@ set interfaces ethernet eth0 description SEC350-WAN
 commit
 save
 exit
-
 ```
 
 1.  Set default gateway and DNS server to SEC-350-Gateway Firewall (10.0.17.2), points WAN interface to the internet
@@ -58,7 +55,6 @@ set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
 set system name-server 10.0.17.2
 commit
 save
-
 ```
 
 Try pinging Google.com
@@ -71,7 +67,6 @@ Configuring WEB01
 
 ```
 hostnamectl set-hostname web01-nicholas (this can also be done within NMTUI)
-
 ```
 
 1.  Create a sudo user
@@ -81,7 +76,6 @@ useradd nicholas
 passwd nicholas
 (password)
 usermod -aG wheel nicholas
-
 ```
 
 1.  Set IP information using NMTUI
@@ -101,7 +95,6 @@ set nat source rule 10 source address 172.16.50.0/29
 set nat source rule 10 translation address masquerade
 commit
 save
-
 ```
 
 DNS forwarding:
@@ -111,7 +104,6 @@ set service dns forwarding listen-address 172.16.50.2
 set service dns forwarding allow-from 172.16.50.0/29
 commit
 save
-
 ```
 
 Configure log01
@@ -127,7 +119,6 @@ Configure httpd on web01:
 ```
 sudo yum install httpd -y
 systemctl start httpd
-
 ```
 
 On web01, ensure that var/www/html/index.html exists.
@@ -141,7 +132,6 @@ sudo firewall-cmd --list-all
 sudo firewall-cmd --zone=public --add-port=443/tcp --permanent
 sudo firewall-cmd --zone=public --add-port=80/tcp --permanent
 sudo firewall-cmd --reload
-
 ```
 
 httpd on web01 from rw01
@@ -168,7 +158,6 @@ sudo firewall-cmd --reload
 
 ```
 sudo netstat -tupan | grep 514
-
 ```
 
 configure rsyslog on web01
@@ -179,7 +168,6 @@ within this file:
 
 ```
 user.notice @172.16.50.5
-
 ```
 
 The meaning of the line above: user=syslog facility\
