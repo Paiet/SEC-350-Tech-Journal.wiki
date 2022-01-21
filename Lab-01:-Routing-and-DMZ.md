@@ -11,7 +11,7 @@ Setting up RW01:
 Configuring FW01:
 --------------------------------------------------------------------------------------------------------------------------------
 
-1.  Make sure the 3 network adapters are configured as follows:
+1.  Make sure the three network adapters are configured as follows:
 
 -   NET1: WAN
 -   NET2: DMZ
@@ -176,7 +176,7 @@ create the file /etc/rsyslog.d/sec350.conf on web01\
 within this file:
 
 ```
-user. notice @172.16.50.5
+user.notice @172.16.50.5
 
 ```
 
