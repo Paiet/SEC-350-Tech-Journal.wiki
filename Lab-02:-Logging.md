@@ -27,7 +27,7 @@ sudo service rsyslog restart
 
 *check /var/log/ to see if remote-syslog is there now*
 
-#### follow-this-link-for-help-httpssupportlogziohcen-usarticles209486429-troubleshooting-rsyslog-selinux-configuration)Follow this link for help <https://support.logz.io/hc/en-us/articles/209486429-Troubleshooting-Rsyslog-SELinux-configuration>
+#### Follow this link for help <https://support.logz.io/hc/en-us/articles/209486429-Troubleshooting-Rsyslog-SELinux-configuration>
 
 * * * * *
 
