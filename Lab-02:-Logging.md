@@ -12,7 +12,7 @@ Move this file to /etc/rsyslog.d/ file folder `sudo mv 03-sec350.conf /etc/rsys
 
 * * * * *
 
-#### note-selinux-may-be-acting-up-as-it-did-for-me-in-both-the-lab-and-the-assessment-to-fix-remote-syslog-not-showing-up-on-log)NOTE: SELinux may be acting up, as it did for me in both the lab and the assessment. To fix remote-syslog not showing up on log:
+#### NOTE: SELinux may be acting up, as it did for me in both the lab and the assessment. To fix remote-syslog not showing up on log:
 
 ```
 sudo getenforce
@@ -85,7 +85,7 @@ Allow splunk's WebUI through the log01 firewall
 `systemctl start splunk`\
 You can now log in to splunk on rw01 *[http://172.16.50.5:8000](http://172.16.50.5:8000/)*
 
-Set-up-splunk)Set up splunk:
+Set up splunk:
 ------------------------------------------------------------------------------------------------------------------
 
 Settings --> data inputs --> files and directories --> new local file and directory\
@@ -94,7 +94,7 @@ change source from automatic to select: select linux_messages_syslog\
 Change constant value to segment path, select segment #4 create new index called remote-syslog\
 **Within splunk do a new search `index="remote-syslog"`
 
-Enable-ssh-login-on-fw01)Enable SSH login on fw01
+Enable SSH login on fw01
 ---------------------------------------------------------------------------------------------------------------------------------------
 
 ```
