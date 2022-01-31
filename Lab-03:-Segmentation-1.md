@@ -4,7 +4,7 @@ WKS1 setup:
 ### Note, this is a windows machine. Make sure it's on the LAN network.
 
 1.  Add a new named user account
-2.  Add a named admin account, "name-adm". To add to the local administrators group, select the admin user and change account type to administrator.
+2.  Add a named admin account, "nicholas-adm". To add to the local administrator's group, select the admin user and change account type to administrator.
 3.  Go to settings --> system --> about --> rename pc to "wks01-nicholas" and restart pc to apply changes
 4.  Configure network settings accordingly:\
     Ip address: 172.16.150.50\
@@ -152,7 +152,7 @@ save
 Reconfiguring logging on Web01
 ----------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Since we moved log01 behind mgmt firewall, we need to change the IP address that web01 sends its log files to.
+Since we moved log01 behind the mgmt firewall, we need to change the IP address that web01 sends its log files to.
 
 1.  traverse to /etc/rsyslog.d and vi into the sec350.conf file. Change both IP addresses to `172.16.200.10`
 
@@ -192,4 +192,4 @@ MGMT machine configuration:
     Netmask: 255.255.255.240\
     Gateway & DNS: 172.16.200.2
 
-### This places the mgmt machine behind the mgmt firewall, which is behind fw01... extra protection
+### This places the mgmt machine behind the super safe (except when reds are around) mgmt firewall, which is behind fw01... extra protection!
