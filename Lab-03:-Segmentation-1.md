@@ -7,7 +7,7 @@ WKS1 setup:
 2.  Add a named admin account, "nicholas-adm". To add to the local administrator's group, select the admin user and change account type to administrator.
 3.  Go to settings --> system --> about --> rename pc to "wks01-nicholas" and restart pc to apply changes
 4.  Configure network settings accordingly:\
-    Ip address: 172.16.150.50\
+    IP Address: 172.16.150.50\
     Netmask: 255.255.255.0\
     Gateway: 172.16.150.2\
     DNS: 172.16.150.2
