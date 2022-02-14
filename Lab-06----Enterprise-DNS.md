@@ -1,15 +1,15 @@
 Enterprise DNS
 ==============
 
-[](https://github.com/vtfox3/SEC-350-Network-Security-Controls/wiki/Lab-06----Enterprise-DNS#mgmt01)MGMT01
+MGMT01
 ----------------------------------------------------------------------------------------------------------
 
-1.  Launch Windows Server Manager
+1. Launch Windows Server Manager
 
 -   Under Dashboard, select "Add roles and features."
     -   Add DNS -- default features will be applied during the setup process
 
-1.  Once DNS is installed, it should show up below "All Servers" -- open this pane, right-click the MGMT01-NICHOLAS server, and select "DNS Manager."
+1. Once DNS is installed, it should show up below "All Servers" -- open this pane, right-click the MGMT01-NICHOLAS server, and select "DNS Manager."
 
 -   Right-click on mgmt01-nicholas within DNS Manager, and select the top option - "Configure a DNS Server"\
     The following are the steps through the wizard. After each selection, press "Next" to continue
@@ -26,24 +26,24 @@ Enterprise DNS
     -   proxy01-nicholas --> 172.16.50.4
     -   wks01-nicholas --> 172.16.150.51
     -   All other hosts
--   Now right click on "Reverse Lookup Zones" and choose "New Zone."
+-   Now, right, click on "Reverse Lookup Zones" and choose "New Zone."
     -   Primary zone
     -   IPv4 Reverse Lookup Zone
     -   Under "Network ID": 172.16.200.
     -   All other settings after this are defaults, continue to Finish
 -   Select the dropdown for Reverse Lookup Zones --> and select the folder within it --> right-click within the folder and choose New Pointer (PTR)...
-    -   Add pointers for syslog01 and mgmt01 as they are both in the .200 zone. Example: (Host IP Address: 172.16.200.11) (Hostname: mgmt01-nicholas.sec350.local) -- hostname is the fully qualified domain name so it has to include ".sec350.local"
+    -   Add pointers for syslog01 and mgmt01 as they are both in the .200 zone. Example: (Host IP Address: 172.16.200.11) (Hostname: mgmt01-nicholas.sec350.local) -- hostname is the fully qualified domain name so it has to include ".sec350.local"
 
 *Repeat the creation of reverse zones and pointers to each host for all of the zones - DMZ and LAN*
 
-1.  Now, within network settings on mgmt01, change its DNS server to its IP: 172.16.200.11, instead of the IP of fw01
+1. Now, within network settings on mgmt01, change its DNS server to its IP: 172.16.200.11, instead of the IP of fw01
 
 * * * * *
 
-[](https://github.com/vtfox3/SEC-350-Network-Security-Controls/wiki/Lab-06----Enterprise-DNS#FW01)FW01:
+FW01:
 ===========================================================================================================
 
-1.  Make two new rules for LAN-to-DMZ
+1. Make two new rules for LAN-to-DMZ
 
 ```
 configure
@@ -53,33 +53,30 @@ set firewall name LAN-to-DMZ rule 30 destination port 22
 set firewall name LAN-to-DMZ rule 30 protocol tcp
 commit
 save
-
 ```
 
 and
 
 ```
 set firewall name LAN-to-DMZ rule 40 action accept
-set firewall name LAN-to-DMZ rule 40 description "DNS return"
+set firewall name LAN-to-DMZ rule 40 description "DNS return."
 set firewall name LAN-to-DMZ rule 40 destination
 set firewall name LAN-to-DMZ rule 40 protocol tcp_udp
 set firewall name LAN-to-DMZ rule 40 source address 172.16.200.11
 set firewall name LAN-to-DMZ rule 40 source port 53
-
 ```
 
-1.  Now make a new rule for DMZ-to-LAN
+1. Now make a new rule for DMZ-to-LAN
 
 ```
-set firewall name DMZ-to-LAN rule 40 action accept
+set firewall name DMZ-to-LAN rule, 40 action accept
 set firewall name DMZ-to-LAN rule 40 description "Outgoing DNS"
 set firewall name DMZ-to-LAN rule 40 destination address 172.16.200.11
 set firewall name DMZ-to-LAN rule 40 destination port 53
 set firewall name DMZ-to-LAN rule 40 protocol tcp_udp
-
 ```
 
-1.  Set the services for fw01:
+1. Set the services for fw01:
 
 ```
 set service dns forwarding domain sec350.local
@@ -88,13 +85,12 @@ set service dns forwarding domain sec350.local server 172.16.200.11
 set service ssh listen-address 10.0.17.120
 set service ssh listen-address 10.0.17.150
 set service ssh port 22
-
 ```
 
-[](https://github.com/vtfox3/SEC-350-Network-Security-Controls/wiki/Lab-06----Enterprise-DNS#fw-mgmt)FW-MGMT
+FW-MGMT
 ============================================================================================================
 
-1.  Make a new rule for LAN-to-MGMT
+1. Make a new rule for LAN-to-MGMT
 
 ```
 set firewall name LAN-to-MGMT rule 40 action accept
@@ -102,10 +98,9 @@ set firewall name LAN-to-MGMT rule 40 description "Outgoing DNS"
 set firewall name LAN-to-MGMT rule 40 destination address 172.16.200.11
 set firewall name LAN-to-MGMT rule 40 destination port 53
 set firewall name LAN-to-MGMT rule 40 protocol tcp_udp
-
 ```
 
-1.  Set the services for FW-MGMT
+1. Set the services for FW-MGMT
 
 ```
 set service dns forwarding domain sec350.local
