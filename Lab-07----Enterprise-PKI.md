@@ -266,7 +266,7 @@ or follow this link: <https://www.snel.com/support/install-chrome-in-windows-se
 
 You should now be able to access <https://web01-nicholas/> from serv01
 
-#ca-config----only-allow-ssh-from-srv01)CA config -- only allow ssh from srv01
+# ca-config----only-allow-ssh-from-srv01)CA config -- only allow ssh from srv01
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 1.  `sudo vi /etc/ssh/sshd_config` and uncomment "PermitRootLogin yes" and change it to "no"
