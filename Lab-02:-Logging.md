@@ -57,13 +57,13 @@ commit
 save
 ```
 
-Install-tree)install tree
+Install tree
 ---------------------------------------------------------------------------------------------------------------
 
 `yum install tree -y`\
 `tree /var/log/remote-syslog`
 
-Installing splunk:
+Installing Splunk:
 --------------------------------------------------------------------------------------------------------------------------
 
 1.  copy splunk from the webserver (10.0.17.3)\
@@ -77,7 +77,7 @@ Installing splunk:
     it will ask you to enter an admin username (nicholas) and a password\
     `./splunk enable boot-start` -- this enables splunk to start when the machine starts
 
-Allow splunk's WebUI through the log01 firewall
+Allow Splunk's WebUI through the log01 firewall
 ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 `firewall-cmd --zone=public --add-port=8000/tcp --permanent`\
@@ -85,7 +85,7 @@ Allow splunk's WebUI through the log01 firewall
 `systemctl start splunk`\
 You can now log in to splunk on rw01 *[http://172.16.50.5:8000](http://172.16.50.5:8000/)*
 
-Set up splunk:
+Set up Splunk:
 ------------------------------------------------------------------------------------------------------------------
 
 Settings --> data inputs --> files and directories --> new local file and directory\
